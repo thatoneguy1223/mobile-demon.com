@@ -1,0 +1,63 @@
+/* Base styles */
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f8fafc; /* Tailwind gray-50 - very light background */
+}
+
+/* Custom gradient for key elements */
+.bg-gradient-blue {
+    background: linear-gradient(135deg, #1e40af, #3b82f6); /* blue-800 to blue-500 */
+}
+
+/* Utility to remove default focus outline when using custom ring */
+.focus-visible:focus {
+    outline: none;
+}
+
+/* Keyframes for animations */
+@keyframes fadeInUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.9) translateY(10px); opacity: 0; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.animate-pop-in {
+    animation: popIn 0.3s ease-out forwards;
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.3s ease-in forwards;
+}
+
+/* Ensure the main page container manages its width and scrolling */
+#pageContainer {
+    min-height: calc(100vh - 120px); /* Adjust based on header/footer height */
+}
+
+/* Hide scrollbar on the swiping container while maintaining its functionality */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+}

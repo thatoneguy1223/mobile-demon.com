@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Demon Auto Detailing | Flawless Finish & Guaranteed Protection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body class="text-gray-900">
+
+    <!-- ANNOUNCEMENT BANNER (Fixed at Top) 
+    <div class="fixed top-0 w-full bg-red-700 text-white text-center py-2 text-sm md:text-base font-bold z-[60]">
+        <p>
+            🚨 **SEASON START NOTICE:** Our 2025 detailing season officially starts <span class="text-yellow-300">**March 15th**</span>! Book your spring appointment now.
+        </p>
+    </div>
+    -->
+
+    <!-- Header (Fixed, positioned below the banner) -->
+    <header id="main-header" class="bg-white/95 backdrop-blur-sm fixed w-full top-8 z-50 border-b border-gray-100 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="text-3xl font-black tracking-tight" style="color: var(--color-deep-blue);">
+                    <span class="text-primary-accent">MOBILE</span> DEMON
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:block">
+                    <ul class="flex space-x-8 font-semibold text-lg text-gray-700 items-center">
+                        <li><a href="#about" class="hover:text-primary-accent transition-colors duration-300">About</a></li>
+                        <li><a href="#why-us" class="hover:text-primary-accent transition-colors duration-300">Why Us</a></li>
+                        <li><a href="#services" class="hover:text-primary-accent transition-colors duration-300">Services</a></li>
+                        <li><a href="#dealer-partners" class="hover:text-primary-accent transition-colors duration-300">Partners</a></li>
+                        <li><a href="#contact" class="px-4 py-2 rounded-full border-2" style="border-color: var(--color-deep-blue); color: var(--color-deep-blue); background-color: #e3f2fd;" onMouseOver="this.style.backgroundColor=getComputedStyle(document.documentElement).getPropertyValue('--color-deep-blue'); this.style.color='#fff';" onMouseOut="this.style.backgroundColor='#e3f2fd'; this.style.color=getComputedStyle(document.documentElement).getPropertyValue('--color-deep-blue');" >Book Now</a></li>
+                    </ul>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-toggle" class="md:hidden text-gray-700 hover:text-primary-accent p-2 rounded-md transition-colors duration-300" aria-label="Toggle navigation menu">
+                    <!-- Hamburger Icon -->
+                    <svg id="hamburger-icon" class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    <!-- Close Icon -->
+                    <svg id="close-icon" class="w-8 h-8 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Dropdown -->
+            <nav id="mobile-menu" class="md:hidden mt-4">
+                <ul class="flex flex-col space-y-4 text-gray-700 text-lg font-medium border-t pt-4">
+                    <li><a href="#about" onclick="closeMobileMenu()" class="block py-2 hover:text-primary-accent transition-colors duration-300">About</a></li>
+                    <li><a href="#why-us" onclick="closeMobileMenu()" class="block py-2 hover:text-primary-accent transition-colors duration-300">Why Us</a></li>
+                    <li><a href="#services" onclick="closeMobileMenu()" class="block py-2 hover:text-primary-accent transition-colors duration-300">Services</a></li>
+                    <li><a href="#dealer-partners" onclick="closeMobileMenu()" class="block py-2 hover:text-primary-accent transition-colors duration-300">Partners</a></li>
+                    <li><a href="#contact" onclick="closeMobileMenu()" class="block w-full text-center px-4 py-3 mt-2 rounded-full border-2 btn-accent" style="color: #fff;">Book Now</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Dealer Info View (Hidden by default - acts as the dedicated dealer page) -->
+    <section id="dealer-info-view" class="hidden pt-24 md:pt-32 pb-20 bg-gray-50 min-h-screen">
+        <div class="container mx-auto px-6 view-transition">
+            <button onclick="goBackToMain()" class="mb-8 inline-flex items-center text-primary-accent hover:text-blue-700 font-bold transition-colors bg-white p-3 rounded-full shadow-lg hover:shadow-xl border border-gray-200">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                Back to Partners
+            </button>
+            <div class="bg-white p-8 md:p-12 rounded-3xl shadow-premium border border-gray-200">
+                <div id="dealer-info-content" class="text-gray-900">
+                    <!-- Dynamic content will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Wrapper -->
+    <div id="main-content">
+        <!-- Main Content -->
+        <main class="pt-[90px] md:pt-[100px]">
+            <!-- Hero Section (Darker Overlay, Sharper Text) -->
+            <section class="relative bg-cover bg-center min-h-[550px] md:min-h-[800px] flex items-center justify-center text-center p-6" 
+                style="background-image: url('https://ncsio.mobile-demon.com/home/eddy.png');" 
+                onerror="this.style.backgroundImage='url(https://placehold.co/1600x800/142a5c/ffffff?text=Professional+Detailing+Service)';">
+                <div class="absolute inset-0 bg-black/70 backdrop-brightness-75"></div>
+                <div class="relative z-10 text-white max-w-6xl">
+                    <h1 class="hero-title font-black leading-none tracking-tight text-white mb-6">
+                        FLAWLESS FINISH. <span class="text-primary-accent">GUARANTEED</span>.
+                    </h1>
+                    <p class="mt-4 text-xl md:text-3xl font-light opacity-95 tracking-wide">
+                        St. Louis's premier mobile service: Certified Ceramic Coatings and Obsessive Detail.
+                    </p>
+
+                    <!-- CTAs Stacked Vertically on Mobile, Side-by-Side on Larger Screens -->
+                    <div class="mt-14 flex flex-col space-y-4 sm:space-y-0 sm:flex-row justify-center sm:space-x-8">
+                        <a href="#contact" class="inline-block px-12 py-5 rounded-full uppercase tracking-wider text-xl btn-accent shadow-xl">
+                            Book Your Shine Now
+                        </a>
+                        <a href="meet-the-team.html" class="inline-block px-12 py-5 border-2 border-white text-white font-bold rounded-full hover:bg-white hover:text-gray-900 transition-all transform hover:scale-105 duration-300 uppercase tracking-wider text-xl shadow-lg">
+                            Meet The Team
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Map Section / About -->
+            <section id="about" class="py-24 bg-white">
+                <div class="container mx-auto px-6">
+                    <h2 class="text-5xl font-extrabold text-center text-gray-900 mb-4 tracking-tighter">Our Service Commitment</h2>
+                    <p class="text-xl text-center text-gray-500 mb-16 max-w-4xl mx-auto">Providing unmatched precision across the greater St. Louis region and surrounding areas.</p>
+                    
+                    <div class="flex justify-center flex-col lg:flex-row items-center gap-12">
+                        <!-- Text Block -->
+                        <div class="lg:w-1/2">
+                            <h3 class="text-3xl font-black text-primary-accent mb-4">Precision, Protection, Perfection.</h3>
+                            <p class="text-gray-600 mb-4 leading-relaxed text-lg">
+                                Mobile Demon is dedicated to elevating your vehicle's appearance and longevity. We bring all the necessary equipment and expertise right to your location, offering specialized services like professional-grade ceramic coatings. We don't just clean; we restore and protect your investment to showroom quality.
+                            </p>
+                            <p class="text-gray-600 leading-relaxed text-lg">
+                                Click the map to view our detailed service zones and see if we cover your area. Our mission is convenience without compromise on quality.
+                            </p>
+                            <a href="zones.html" class="mt-8 inline-flex items-center text-xl font-semibold text-primary-accent hover:text-blue-700 transition-colors border-b-2 border-primary-accent/50 pb-1">
+                                View Service Zones 
+                                <svg class="h-6 w-6 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.828 0l-4.243-4.243m0 0A8 8 0 1117.657 8v8.657z"></path></svg>
+                            </a>
+                        </div>
+                        
+                        <!-- Map Image/Link -->
+                        <div class="lg:w-1/2 w-full flex justify-center">
+                            <a 
+                                href="zones.html" 
+                                class="focus:outline-none transition-transform hover:scale-[1.02] active:scale-[0.98] w-full max-w-lg shadow-premium rounded-3xl block overflow-hidden"
+                                aria-label="View Service Zones"
+                            >
+                                <img 
+                                src="https://ncsio.mobile-demon.com/home/map.png" 
+                                alt="Service Area Map for St. Louis" 
+                                class="w-full h-auto"
+                                onerror="this.onerror=null;this.src='https://placehold.co/1024x512/f3f4f6/1f2937?text=Service+Map+Unavailable';">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Why Choose Us Section -->
+            <section id="why-us" class="py-24 bg-gray-50 border-t border-b border-gray-200">
+                <div class="container mx-auto px-6">
+                    <h2 class="text-5xl font-extrabold text-center text-gray-900 mb-16 tracking-tighter">The Demon Difference</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                        <!-- Value Prop 1 -->
+                        <div class="p-8 rounded-3xl card-base shadow-lg">
+                            <svg class="h-14 w-14 mx-auto mb-4 text-primary-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944c-3.18 0-6.234.922-8.777 2.64A11.955 11.955 0 002.944 12c0 3.18.922 6.234 2.64 8.777A11.955 11.955 0 0012 21.056c3.18 0 6.234-.922 8.777-2.64A11.955 11.955 0 0021.056 12c0-3.18-.922-6.234-2.64-8.777z" />
+                            </svg>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-2">Certified Expertise</h3>
+                            <p class="text-gray-500 text-base">Trained in the latest ceramic application techniques.</p>
+                        </div>
+                        <!-- Value Prop 2 -->
+                        <div class="p-8 rounded-3xl card-base shadow-lg">
+                            <svg class="h-14 w-14 mx-auto mb-4 text-primary-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-2">Maximum Convenience</h3>
+                            <p class="text-gray-500 text-base">We are 100% mobile, bringing the full studio experience to your location.</p>
+                        </div>
+                        <!-- Value Prop 3 -->
+                        <div class="p-8 rounded-3xl card-base shadow-lg">
+                            <svg class="h-14 w-14 mx-auto mb-4 text-primary-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                            </svg>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-2">Seamless Booking</h3>
+                            <p class="text-gray-500 text-base">Easy online scheduling to fit professional care into your busy calendar.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Section with Pricing Table -->
+            <section id="services" class="py-24 bg-white">
+                <div class="container mx-auto px-6">
+                    <h2 class="text-5xl font-extrabold text-center text-gray-900 mb-4 tracking-tighter">Our Signature Detailing Packages</h2>
+                    <p class="text-xl text-center text-gray-500 mb-16 max-w-4xl mx-auto">Select the perfect level of care, from deep restoration to lasting paint protection.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                        <!-- Service Card 1: Interior -->
+                        <div class="p-8 rounded-3xl card-base flex flex-col items-center text-center shadow-premium">
+                            <span class="inline-block px-5 py-2 mb-4 text-sm font-bold uppercase tracking-widest text-primary-accent bg-cyan-50 border border-primary-accent/50 rounded-full">Level 1</span>
+                            <h3 class="text-3xl font-black text-gray-900 mb-4">Interior Deep Clean</h3>
+                            <div class="text-center mb-6">
+                                <span class="text-6xl font-extrabold text-primary-accent tracking-tighter">$149</span>
+                                <span class="text-2xl font-normal text-gray-400">.99</span>
+                                <span class="text-base font-normal text-gray-500">/Starting</span>
+                            </div>
+                            <p class="text-gray-600 mb-8 flex-grow text-lg">A complete, detailed treatment to restore every surface inside your vehicle.</p>
+                            <ul class="list-none text-left text-gray-700 space-y-3 w-full">
+                                <li class="flex items-start"><svg class="h-6 w-6 mr-3 text-primary-accent flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>Hot water extraction & deep vacuum</li>
+                                <li class="flex items-start"><svg class="h-6 w-6 mr-3 text-primary-accent flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>UV protectant applied to plastics/dash</li>
+                                <li class="flex items-start"><svg class="h-6 w-6 mr-3 text-primary-accent flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>Leather conditioning & spot removal</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Service Card 2: Exterior -->
+                        <div class="p-8 rounded-3xl card-base flex flex-col items-center text-center shadow-premium">
+                            <span class="inline-block px-5 py-2 mb-4 text-sm font-bold uppercase tracking-widest text-primary-accent bg-cyan-50 border border-primary-accent/50 rounded-full">Level 2</span>
+                            <h3 class="text-3xl font-black text-gray-900 mb-4">Exterior Correction</h3>
+                            <div class="text-center mb-6">
+                                <span class="text-6xl font-extrabold text-primary-accent tracking-tighter">$199</span>
+                                <span class="text-2xl font-normal text-gray-400">.99</span>
+                                <span class="text-base font-normal text-gray-500">/Starting</span>
+                            </div>
+                            <p class="text-gray-600 mb-8 flex-grow text-lg">Restore paint clarity and depth.</p>
+                            <ul class="list-none text-left text-gray-700 space-y-3 w-full">
+                                <li class="flex items-start"><svg class="h-6 w-6 mr-3 text-primary-accent flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>Thorough hand washing & drying</li>
+                                <li class="flex items-start"><svg class="h-6 w-6 mr-3 text-primary-accent flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>Single-stage wax (high gloss)</li>
+                                <li class="flex items-start"><svg class="h-6 w-6 mr-3 text-primary-accent flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>Tire dressing & wheel protective spray</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Service Card 4: Protection (Highlight - Deep Blue Background) -->
+                        <div class="p-8 rounded-3xl shadow-2xl card-base flex flex-col items-center text-center text-white" style="background-color: var(--color-deep-blue); border: 2px solid var(--color-cyan-accent);">
+                             <!-- BEST VALUE BADGE (ANIMATED) -->
+                             <span class="inline-block px-6 py-2 mb-4 text-sm font-black uppercase tracking-widest rounded-full shadow-lg transform badge-pop" style="background-color: #fcd34d; color: #1a1e26;">Limited Time Best Value Ultimate</span>
+                             
+                            <h3 class="text-3xl font-black text-white mb-4">Full Detail & Coating</h3>
+                            <div class="text-center mb-6">
+                                <span class="text-6xl font-extrabold text-highlight tracking-tighter">$649</span>
+                                <span class="text-2xl font-normal text-gray-400">.99</span>
+                                <span class="text-base font-normal text-gray-400">/Starting</span>
+                            </div>
+                            <p class="text-gray-300 mb-8 flex-grow text-lg">Our ultimate package: full interior, exterior correction, plus ceramic protection.</p>
+                            <ul class="list-none text-left text-gray-200 space-y-3 w-full">
+                                <li class="flex items-start"><svg class="h-6 w-6 mr-3 text-highlight flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg><span class="font-bold text-white">Includes ALL Interior/Exterior services</span></li>
+                                <li class="flex items-start"><svg class="h-6 w-6 mr-3 text-highlight flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>Upgrade with a 3-stage decontamination clay bar treatment</li>
+                                <li class="flex items-start"><svg class="h-6 w-6 mr-3 text-highlight flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>Professional ceramic coating application for lasting protection</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Miscellaneous Services -->
+                    <section class="mt-24 bg-gradient-to-b from-gray-50 to-gray-100 py-20">
+                    <div class="max-w-5xl mx-auto px-6">
+                        <!-- Heading -->
+                        <h3 class="text-4xl md:text-5xl font-extrabold text-center text-gray-900 mb-4">
+                        Miscellaneous Services
+                        </h3>
+                        <p class="text-center text-gray-500 max-w-xl mx-auto mb-14">
+                        Everything else your vehicle needs, priced transparently.
+                        </p>
+
+                        <!-- Price card -->
+                        <div class="flex justify-center">
+                        <div
+                            class="group relative bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 ease-out
+                                border border-gray-200/60 hover:border-primary-accent/40
+                                px-10 py-8 w-80 text-center overflow-hidden"
+                        >
+                            <!-- subtle animated bg -->
+                            <div
+                            class="absolute -top-24 -right-24 w-48 h-48 bg-primary-accent/5 rounded-full blur-3xl
+                                    group-hover:scale-150 transition-transform duration-700 ease-out"
+                            ></div>
+
+                            <!-- price -->
+                            <div class="relative z-10">
+                            <div class="flex justify-center items-baseline space-x-1">
+                                <span class="text-5xl font-black text-blue-900 tracking-tight">$68</span>
+                                <span class="text-3xl font-medium text-gray-400">.74</span>
+                            </div>
+                            <p class="mt-3 text-sm text-gray-500 uppercase tracking-wider">Starting Price</p>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    </section>
+            
+            <!-- Gift-info Section (Enhanced Premium Look) -->
+            <section id="gift-info" class="py-24 bg-white">
+                <div class="container mx-auto px-6">
+                    <div class="text-white rounded-3xl p-10 md:p-16 text-center shadow-2xl border-4 relative overflow-hidden" 
+                        style="
+                            background: radial-gradient(circle at 50% 10%, var(--color-deep-blue), #0e1e3b 80%); 
+                            border-color: var(--color-cyan-accent);
+                        ">
+                        
+                        <!-- Decorative Gift Icon SVG -->
+                        <div class="mb-6">
+                             <svg class="h-20 w-20 mx-auto text-primary-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-5a4 4 0 00-4 4v4a4 4 0 004 4h0a4 4 0 004-4v-4a4 4 0 00-4-4z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4M7 8l-2-2m14 2l-2-2"></path>
+                             </svg>
+                        </div>
+
+                        <h2 class="text-5xl font-extrabold mb-4 tracking-tighter">Give the Gift of a <span class="text-primary-accent">Flawless Finish</span></h2>
+                        <p class="text-xl text-gray-300 mb-12">E-Gift Cards available instantly for the perfect car enthusiast.</p>
+                        
+                        <!-- CTA Button with AMBER/GOLD color for high contrast -->
+                        <a href="https://app.squareup.com/gift/MLWRJ9FP0F75G/" class="flex-shrink-0 inline-flex items-center justify-center space-x-3 px-12 py-5 rounded-full text-xl font-bold transition-all duration-300 transform
+                            bg-amber-400 hover:bg-amber-300 text-gray-900 uppercase shadow-2xl shadow-[0_10px_30px_rgba(251,191,36,0.7)] hover:scale-[1.03] pop-button">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M11 15.75L15.75 11l-4.75-4.75m-4.75 4.75h9.5m-9.5 0l-4.75-4.75m4.75 4.75l-4.75 4.75m14.25-4.75l-4.75-4.75m4.75 4.75l-4.75 4.75M12 21a9 9 0 100-18 9 9 0 000 18z"></path>
+                            </svg>
+                            <span>Purchase Gift Card</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials Section (ENHANCED with Controls) -->
+            <section id="testimonials" class="py-24 bg-gray-50 border-t border-gray-200">
+                <div class="container mx-auto px-6">
+                    <h2 class="text-5xl font-extrabold text-center text-gray-900 mb-4 tracking-tighter">Client Testimonials</h2>
+                    <p class="text-xl text-center text-gray-500 mb-16 max-w-4xl mx-auto">Hear directly from customers who trust us with their high-value vehicles.</p>
+                    
+                    <div class="relative max-w-4xl mx-auto">
+                        
+                        <div id="testimonial-slider" class="flex flex-nowrap overflow-x-scroll testimonial-slider rounded-3xl shadow-premium bg-white border border-gray-200">
+                            <!-- Testimonial 1 -->
+                            <div class="testimonial-card p-8 md:p-12 flex-shrink-0 w-full">
+                                <p class="text-2xl text-gray-700 italic border-l-4 pl-4 leading-relaxed" style="border-color: var(--color-cyan-accent);">"My car looks better than the day I bought it! Shane's attention to detail is truly amazing. I highly recommend him to anyone looking for top-tier service."</p>
+                                <div class="mt-8 font-bold text-gray-800 text-right text-lg">- Sarah P. <span class="text-sm font-normal text-gray-400 block sm:inline"> (Ceramic Coating Client)</span></div>
+                            </div>
+                            <!-- Testimonial 2 -->
+                            <div class="testimonial-card p-8 md:p-12 flex-shrink-0 w-full">
+                                <p class="text-2xl text-gray-700 italic border-l-4 pl-4 leading-relaxed" style="border-color: var(--color-cyan-accent);">"Professional, courteous, and the results speak for themselves. The interior of my SUV has never been cleaner. I'll be a repeat customer for sure!"</p>
+                                <div class="mt-8 font-bold text-gray-800 text-right text-lg">- Michael R. <span class="text-sm font-normal text-gray-400 block sm:inline"> (Interior Deep Clean)</span></div>
+                            </div>
+                            <!-- Testimonial 3 -->
+                            <div class="testimonial-card p-8 md:p-12 flex-shrink-0 w-full">
+                                <p class="text-2xl text-gray-700 italic border-l-4 pl-4 leading-relaxed" style="border-color: var(--color-cyan-accent);">"Absolutely thrilled with the ceramic coating! The shine is incredible and the protection gives me peace of mind. Mobile Demon exceeded all my expectations."</p>
+                                <div class="mt-8 font-bold text-gray-800 text-right text-lg">- David L. <span class="text-sm font-normal text-gray-400 block sm:inline"> (Full Detail)</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Slider Navigation Controls -->
+                        <div class="absolute inset-y-0 left-0 flex items-center">
+                            <button id="prev-testimonial" aria-label="Previous testimonial" class="bg-white/70 hover:bg-white p-3 rounded-full shadow-lg ml-2 transition-colors duration-200 hidden md:block">
+                                <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                            </button>
+                        </div>
+                        <div class="absolute inset-y-0 right-0 flex items-center">
+                            <button id="next-testimonial" aria-label="Next testimonial" class="bg-white/70 hover:bg-white p-3 rounded-full shadow-lg mr-2 transition-colors duration-200 hidden md:block">
+                                <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            </button>
+                        </div>
+
+                        <!-- Pagination Dots -->
+                        <div id="testimonial-dots" class="flex justify-center mt-6 space-x-3">
+                            <!-- Dots will be injected here by JS -->
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact & Booking Section -->
+            <section id="contact" class="py-24 bg-white border-t border-gray-200">
+                <div class="container mx-auto px-6">
+                    <h2 class="text-5xl font-extrabold text-center text-gray-900 mb-4 tracking-tighter">Schedule Your Premium Service</h2>
+                    <p class="text-xl text-center text-gray-500 mb-16 max-w-4xl mx-auto">Book your appointment instantly using our integrated, real-time scheduling system.</p>
+                    <div class="max-w-2xl mx-auto bg-gray-100 p-8 rounded-3xl shadow-2xl border border-gray-200">
+                        <!-- Square Appointments Embed Code -->
+                        <script src='https://app.squareup.com/appointments/buyer/widget/f3r5flc2o7ds2s/L7VF5AE4Y0EZY.js'></script>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- NEW PRE-FOOTER CTA BAR -->
+        <div class="bg-[var(--color-deep-blue)] py-8 shadow-2xl">
+            <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                <h3 class="text-3xl font-extrabold text-white tracking-tight">Ready for a Flawless Finish?</h3>
+                <a href="#contact" class="inline-flex items-center space-x-2 px-8 py-3 rounded-full text-xl font-bold bg-primary-accent text-gray-900 hover:bg-cyan-500 transition duration-300 transform hover:scale-[1.03] shadow-xl">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    Book Appointment Now
+                </a>
+            </div>
+        </div>
+
+        <!-- The Enhanced, Responsive Footer -->
+        <footer class="bg-[var(--color-deep-blue)] text-gray-300 shadow-2xl mt-auto border-t-4 border-primary-accent/50">
+            <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+                
+                <!-- Top Section: Logo and Link Columns (4-Column Layout on Large Screens) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 xl:gap-12 border-b border-blue-700 pb-10">
+
+                    <!-- Column 1: Brand/Logo/Mission -->
+                    <div class="sm:col-span-2 lg:col-span-1">
+                        <h3 class="text-3xl font-black text-white mb-4 tracking-tight">
+                            <span class="text-primary-accent">MOBILE</span> DEMON
+                        </h3>
+                        <p class="text-sm leading-relaxed text-gray-400 mb-6">
+                            St. Louis's premier mobile service: Certified Ceramic Coating, Clay Bar Treatment, and Obsessive Detailing.
+                        </p>
+                        <!-- Trust Statement -->
+                        <div class="flex items-center space-x-2 text-primary-accent font-bold text-base">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+                            </svg>
+                            <span class="text-sm">FLAWLESS FINISH. GUARANTEED.</span>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Quick Links -->
+                    <div>
+                        <h4 class="text-lg font-bold text-white mb-4">Quick Links</h4>
+                        <ul class="space-y-3">
+                            <li><a href="#about" class="text-sm text-gray-300 transition duration-150 transform hover:text-primary-accent footer-link-hover">About Us</a></li>
+                            <li><a href="#why-us" class="text-sm text-gray-300 transition duration-150 transform hover:text-primary-accent footer-link-hover">The Demon Difference</a></li>
+                            <li><a href="#services" class="text-sm text-gray-300 transition duration-150 transform hover:text-primary-accent footer-link-hover">Pricing & Packages</a></li>
+                            <li><a href="#gift-info" class="text-sm text-gray-300 transition duration-150 transform hover:text-primary-accent footer-link-hover">Gift Cards</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Column 3: Legal & Team -->
+                    <div>
+                        <h4 class="text-lg font-bold text-white mb-4">Company</h4>
+                        <ul class="space-y-3">
+                            <li><a href="meet-the-team.html" class="text-sm text-gray-300 transition duration-150 transform hover:text-primary-accent footer-link-hover">Meet The Team</a></li>
+                            <li><a href="zones.html" class="text-sm text-gray-300 transition duration-150 transform hover:text-primary-accent footer-link-hover">Service Zone Map</a></li>
+                            <li><a href="tos-privacy-policy.html" class="text-sm text-gray-300 transition duration-150 transform hover:text-primary-accent footer-link-hover">Terms & Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Column 4: Connect & Social (Enhanced with Icons) -->
+                    <div>
+                        <h4 class="text-lg font-bold text-white mb-4">Get In Touch</h4>
+                        <ul class="space-y-4 mb-8">
+                            <!-- Email -->
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 mt-1 mr-3 text-primary-accent flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                                <a href="mailto:info@mobile-demon.com" class="text-sm text-gray-300 transition duration-150 hover:text-primary-accent footer-link-hover">info@mobile-demon.com</a>
+                            </li>
+                            <!-- Booking -->
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 mt-1 mr-3 text-primary-accent flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17 12h-2V7h-2v5H9V7H7v5H5V7H3v14h18V7h-4v5zm-5 7c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z"/></svg>
+                                <a href="#contact" class="text-sm text-gray-300 transition duration-150 hover:text-primary-accent font-bold footer-link-hover">Schedule Your Service Online</a>
+                            </li>
+                            <!-- dev cornner -->
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 mt-1 mr-3 text-primary-accent flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 14.41L12 13l-1.41 1.41-1.41-1.41L10.59 11l-1.41-1.41L10.59 8l1.41-1.41L13.41 8l1.41-1.41L16.59 11l-1.41 1.41z"/></svg>
+                                <a href="dev-corner.html" class="text-sm text-gray-300 transition duration-150 hover:text-primary-accent font-bold footer-link-hover">Developer's Corner</a>
+                            </li>
+                        </ul>
+                        
+                        <!-- Social Icons (Moved into the Connect Column) -->
+                        <h4 class="text-lg font-bold text-white mb-4">Follow Us</h4>
+                        <div class="flex space-x-6">
+                            <!-- Facebook Icon -->
+                            <a href="#" class="text-gray-400 hover:text-primary-accent transition duration-150 rounded-full p-1" aria-label="Facebook">
+                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54v-2.89h2.54V9.845c0-2.507 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562v1.875h2.773l-.443 2.89h-2.33v6.987C18.343 21.128 22 16.991 22 12z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Section: Copyright and Server ID -->
+                <div class="mt-8 pt-4 flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
+                    <p class="text-sm text-gray-400">&copy; 2025 Mobile Demon Auto Detailing. All rights reserved.</p>
+                    
+                    <!-- Server ID Display (Enhanced for visibility) -->
+                    <div class="text-xs font-mono text-gray-600 bg-blue-900 px-3 py-1 rounded-full border border-blue-700">
+                        App Reference ID: <span id="server-id-display" class="font-bold text-gray-400">N/A</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+
+    <script src="js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kade’s Corner — Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/kades-corner.css">
+</head>
+<body class="antialiased">
+  <div class="nebula"></div>
+
+  <!-- NAV -->
+  <nav class="fixed top-0 left-0 right-0 z-50 glass border-0 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#" class="text-xl font-bold shimmer">Kade’s Corner</a>
+      <div class="flex items-center gap-6 text-sm font-medium">
+        <a href="#games" class="hover:text-fuchsia-400 transition">Games</a>
+        <a href="#dev" class="hover:text-fuchsia-400 transition">Dev&nbsp;Logs</a>
+        <a href="#community" class="hover:text-fuchsia-400 transition">Community</a>
+        <a href="https://github.com/you" target="_blank" class="px-4 py-2 rounded-full glass">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="min-h-screen flex items-center justify-center px-6 pt-32 pb-20">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+      <div class="flex flex-col gap-6">
+        <h1 class="text-5xl md:text-7xl font-black leading-tight">
+          Forge&nbsp;<span class="shimmer">Pixels</span>,<br>Ship&nbsp;Dreams.
+        </h1>
+        <p class="text-lg text-slate-300 max-w-lg">
+          Indie experiments, game-jam chaos and polished mini-worlds—built in public, playable in your browser.
+        </p>
+        <div class="flex items-center gap-4 mt-4">
+          <a href="#games" class="px-6 py-3 rounded-full glass font-semibold">Browse Games</a>
+          <a href="#dev" class="px-6 py-3 rounded-full glass font-semibold">Dev Logs</a>
+        </div>
+      </div>
+      <div class="flex justify-center">
+        <img src="https://via.placeholder.com/600x400/8338ec/ffffff?text=Hero+Shot" alt="hero"
+             class="rounded-2xl w-full max-w-lg float shadow-2xl">
+      </div>
+    </div>
+  </section>
+
+  <!-- GAMES -->
+  <section id="games" class="px-6 py-20">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-4xl md:text-5xl font-extrabold mb-12 text-center">Play Instantly</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <article class="glass rounded-2xl p-6 flex flex-col">
+          <img src="https://via.placeholder.com/600x338/ff006e/ffffff?text=Void+Drifter" alt=""
+               class="rounded-xl mb-4 object-cover">
+          <h3 class="text-xl font-bold mb-2">Void Drifter</h3>
+          <p class="text-slate-300 mb-4 text-sm">Twin-stick score-attack with glitchy neon vibes. WebGL.</p>
+          <div class="mt-auto flex items-center gap-3">
+            <a href="#" class="hover:text-fuchsia-400 font-medium">Play &rarr;</a>
+            <a href="#" class="hover:text-fuchsia-400 font-medium">Source &rarr;</a>
+          </div>
+        </article>
+        <article class="glass rounded-2xl p-6 flex flex-col">
+          <img src="https://via.placeholder.com/600x338/3a0ca3/ffffff?text=Pixel+Pigeon" alt=""
+               class="rounded-xl mb-4 object-cover">
+          <h3 class="text-xl font-bold mb-2">Pixel Pigeon</h3>
+          <p class="text-slate-300 mb-4 text-sm">Wall-jumping mail-delivery platformer. Ludum Dare 53.</p>
+          <div class="mt-auto flex items-center gap-3">
+            <a href="#" class="hover:text-fuchsia-400 font-medium">Download &rarr;</a>
+            <a href="#" class="hover:text-fuchsia-400 font-medium">Post-mortem &rarr;</a>
+          </div>
+        </article>
+        <article class="glass rounded-2xl p-6 flex flex-col">
+          <img src="https://via.placeholder.com/600x338/8338ec/ffffff?text=WIP+RPG" alt=""
+               class="rounded-xl mb-4 object-cover">
+          <h3 class="text-xl font-bold mb-2">Micro-RPG</h3>
+          <p class="text-slate-300 mb-4 text-sm">Work-in-progress devlog series—procedural quests, turn-based combat.</p>
+          <div class="mt-auto flex items-center gap-3">
+            <a href="#" class="hover:text-fuchsia-400 font-medium">Devlog &rarr;</a>
+            <a href="#" class="hover:text-fuchsia-400 font-medium">Wishlist &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEV LOGS -->
+  <section id="dev" class="px-6 py-20">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-4xl md:text-5xl font-extrabold mb-12 text-center">Behind the Pixels</h2>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="glass rounded-2xl p-8 flex flex-col justify-between">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-fuchsia-400">Latest Post</span>
+            <h3 class="text-2xl font-bold mt-2">Hit-Stop & Game Feel</h3>
+            <p class="text-slate-300 mt-3">Breaking down the 6-frame rule, screenshake tuning and player-feedback loops in Godot 4.</p>
+          </div>
+          <a href="#" class="hover:text-fuchsia-400 font-medium mt-6 inline-flex items-center">Read More &rarr;</a>
+        </div>
+        <div class="flex flex-col gap-6">
+          <div class="glass rounded-2xl p-5">
+            <h4 class="font-semibold">Proc-Cave Generator</h4>
+            <p class="text-slate-400 text-sm mt-1">MIT-licensed C# package for cellular+BSP hybrid caves.</p>
+            <a href="#" class="hover:text-fuchsia-400 text-sm mt-2 inline-block">Grab it &rarr;</a>
+          </div>
+          <div class="glass rounded-2xl p-5">
+            <h4 class="font-semibold">Shader Graph Secrets</h4>
+            <p class="text-slate-400 text-sm mt-1">2D water, glowy bullets and scanline CRT with one shader.</p>
+            <a href="#" class="hover:text-fuchsia-400 text-sm mt-2 inline-block">Watch &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section id="community" class="px-6 py-20">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-4xl md:text-5xl font-extrabold mb-6">Join the Dev Loop</h2>
+      <p class="text-slate-300 mb-10">Weekly play-tests, pixel-art jams and engine-agnostic gamedev chat.</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="#" class="px-6 py-3 rounded-full glass font-semibold">Discord</a>
+        <a href="#" class="px-6 py-3 rounded-full glass font-semibold">Itch.io</a>
+        <a href="#" class="px-6 py-3 rounded-full glass font-semibold">YouTube</a>
+        <a href="https://twitter.com/you" class="px-6 py-3 rounded-full glass font-semibold">Twitter</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-8 px-6 text-center text-slate-500 text-sm border-t border-white/10">
+    &copy; <span id="year">2025</span> Kade Chaney. All rights reserved.
+  </footer>
+
+  <script src="js/kades-corner.js"></script>
+</body>
+</html>
